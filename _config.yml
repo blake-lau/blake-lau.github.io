@@ -1,5 +1,83 @@
-title: "[250508]开始自己的每日记录和总结"
-description: "我的个人博客，记录学习和生活点滴。"
-theme: minima
+# Site settings
+title: "Blake 的记录空间"
+subtitle: "每日记录 · 深度思考 · 知识沉淀"
+description: "Blake Lau 的个人博客与数字笔记本：记录每日 Todo、日常思考、技术学习笔记，以及来自知乎、小红书与微信的精选文摘与批注。"
+author:
+  name: "Blake Lau"
+  bio: "保持好奇，持续记录。把零散的输入沉淀为自己的思考。"
+  location: "China"
+  github: "blake-lau"
+  email: "" # 可填写你的邮箱，例如 yourname@example.com
+  zhihu: "" # 可填写你的知乎主页链接
+  xiaohongshu: "" # 可填写你的小红书主页链接
+
 url: "https://blake-lau.github.io"
-baseurl: "" 
+baseurl: ""
+lang: "zh-CN"
+timezone: "Asia/Shanghai"
+future: true
+
+# Build settings (100% compatible with GitHub Pages & local Jekyll)
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: "highlight"
+    span:
+      line_numbers: false
+    block:
+      line_numbers: false
+
+permalink: /posts/:year/:month/:day/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Optional comments (Giscus - 填写后自动开启文章底部评论区)
+giscus:
+  repo: ""
+  repo_id: ""
+  category: ""
+  category_id: ""
+  mapping: "pathname"
+  strict: "0"
+  reactions_enabled: "1"
+  emit_metadata: "0"
+  input_position: "top"
+  theme: "preferred_color_scheme"
+  lang: "zh-CN"
+  crossorigin: "anonymous"
+
+# Exclude from build
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/
+  - .bundle/
+  - .idea/
+  - .gitignore
+  - README.md
+  - Dockerfile
+  - docker-compose.yml
+  - .dockerignore
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      math: true
+      toc: true
+      sitemap: true
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "page"
+      sitemap: true

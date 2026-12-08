@@ -1,0 +1,63 @@
+# 文摘引用数据（按日期倒序，最新放最前）
+# source: zhihu | xiaohongshu | wechat | wechat_screenshot | blog | paper | book
+# ownership: self（本人原创/同步） | other（引用他人）
+
+- date: "2026-12-07"
+  source: "zhihu"
+  ownership: "other"
+  author: "知乎专栏精选（示例）"
+  title: "高质量技术学习笔记应该怎么写？从“搬运文档”到“问题驱动”"
+  url: "" # 填入具体知乎回答/专栏链接后，卡片右上角会自动出现“原文 ↗”
+  excerpt: |
+    不要一上来就照抄官方文档目录。好的笔记以一个具体的困惑开篇：“为什么这里要用 X 而不是 Y？”把踩坑过程、反例和最小可复现实验记下来，价值远高于全量翻译。
+  comment: |
+    以后写长文前，先在开头用两行写清楚「这篇文章要解决什么疑问」，避免写成流水账。
+  tags: ["知乎", "笔记方法"]
+
+- date: "2026-12-06"
+  source: "wechat_screenshot"
+  ownership: "self"
+  author: "技术与读书交流群"
+  title: "微信群讨论：读论文和长技术文章如何避免“看了就忘”"
+  image: "/assets/img/clips/demo-wechat-chat.svg"
+  caption: "微信聊天截图示例（点击放大；替换为你自己的截图放进 assets/img/clips/ 即可）"
+  comment: |
+    把群里偶发的高质量对话截图存下来，配合关键词归档到这里，比在微信聊天记录里翻找可靠太多。
+  tags: ["微信截图", "阅读留存"]
+
+- date: "2026-12-05"
+  source: "xiaohongshu"
+  ownership: "other"
+  author: "小红书效率笔记（示例）"
+  title: "如何建立“低摩擦”的每日复盘系统？1 条主线 + 3 件小事"
+  url: "" # 填入具体小红书笔记链接后会自动显示“原文 ↗”
+  image: "/assets/img/clips/demo-xhs-note.svg"
+  caption: "小红书图文卡片截图示例（点击可放大查看）"
+  excerpt: |
+    1. 每天只定 1 件核心主线 + 3 件小事；2. 想法先记录，不必追求一次写成大文章；3. 收藏不等于学会，批注才等于消化。
+  comment: |
+    很适合直接落地到每日 Todo 和思考碎片两个栏目里：先保证每天不断档，再慢慢提升单条质量。
+  tags: ["小红书", "每日Todo"]
+
+- date: "2026-12-03"
+  source: "zhihu"
+  ownership: "self"
+  author: "Blake Lau"
+  title: "【本人同步示例】把零散的知乎回答同步回个人博客"
+  url: "" # 填入你自己的知乎原文链接即可关联跳转
+  excerpt: |
+    公域平台适合交流和碰撞，但容易随时间流沉底。把自己在知乎、小红书发过的回答和想法同步一份到这里，既保留原文链接，又拥有完全可控的检索入口。
+  comment: |
+    用 `ownership: "self"` 可以把自己在外部平台写的原创内容统一归档，方便日后查阅。
+  tags: ["本人原创", "知乎"]
+
+- date: "2026-11-30"
+  source: "wechat"
+  ownership: "other"
+  author: "微信公众号摘录（示例）"
+  title: "工程实践中的第一性原理：先跑通最小闭环，再谈优化"
+  excerpt: |
+    很多项目卡死在“前期过度设计”上。先用最简单、可验证的方式把端到端链路跑通，真实使用两周后，真正的瓶颈才会浮出水面。
+  comment: |
+    做个人博客和写代码一样：先用极简方案上线并连续写一个月，再根据真实痛点微调。
+  tags: ["微信公众号", "工程思维"]

@@ -1,0 +1,12 @@
+- title: 首页
+  url: /
+- title: 每日 Todo
+  url: /todo/
+- title: 思考碎片
+  url: /thoughts/
+- title: 文摘引用
+  url: /clips/
+- title: 归档
+  url: /archive/
+- title: 关于
+  url: /about/

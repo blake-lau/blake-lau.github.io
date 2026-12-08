@@ -1,0 +1,78 @@
+---
+layout: default
+---
+{% assign char_count = content | strip_html | strip_newlines | size %}
+
+<article class="article-shell">
+  <header class="article-header">
+    <h1 class="article-title">{{ page.title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      {% if page.categories.size > 0 %}
+      <span aria-hidden="true">·</span>
+      {% for cat in page.categories %}
+      <a href="{{ '/archive/' | relative_url }}?category={{ cat | url_encode }}">{{ cat }}</a>{% unless forloop.last %} / {% endunless %}
+      {% endfor %}
+      {% endif %}
+      <span aria-hidden="true">·</span>
+      <span>约 {{ char_count }} 字</span>
+    </div>
+  </header>
+
+  {% if page.toc != false %}
+  <details id="post-toc-box" class="post-toc" hidden>
+    <summary>目录</summary>
+    <nav id="post-toc-nav" aria-label="文章目录"></nav>
+  </details>
+  {% endif %}
+
+  <div class="prose" id="article-prose">
+    {{ content }}
+  </div>
+
+  {% if page.tags.size > 0 %}
+  <div class="article-tags">
+    {% for tag in page.tags %}
+    <a class="meta-tag" href="{{ '/archive/' | relative_url }}?tag={{ tag | url_encode }}">#{{ tag }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <footer class="article-footer">
+    <nav class="post-pager" aria-label="上下篇导航">
+      <div class="pager-prev">
+        {% if page.previous %}
+        <span class="pager-label">上一篇</span>
+        <a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>
+        {% endif %}
+      </div>
+      <div class="pager-next">
+        {% if page.next %}
+        <span class="pager-label">下一篇</span>
+        <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>
+        {% endif %}
+      </div>
+    </nav>
+  </footer>
+
+  {% if site.giscus.repo and site.giscus.repo != "" %}
+  <section class="comments-section" aria-label="文章评论">
+    <h2>评论</h2>
+    <script src="https://giscus.app/client.js"
+      data-repo="{{ site.giscus.repo }}"
+      data-repo-id="{{ site.giscus.repo_id }}"
+      data-category="{{ site.giscus.category }}"
+      data-category-id="{{ site.giscus.category_id }}"
+      data-mapping="{{ site.giscus.mapping }}"
+      data-strict="{{ site.giscus.strict }}"
+      data-reactions-enabled="{{ site.giscus.reactions_enabled }}"
+      data-emit-metadata="{{ site.giscus.emit_metadata }}"
+      data-input-position="{{ site.giscus.input_position }}"
+      data-theme="{{ site.giscus.theme }}"
+      data-lang="{{ site.giscus.lang }}"
+      crossorigin="{{ site.giscus.crossorigin }}"
+      async>
+    </script>
+  </section>
+  {% endif %}
+</article>

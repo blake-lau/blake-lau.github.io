@@ -1,0 +1,81 @@
+---
+layout: default
+---
+{% assign latest_thoughts = site.data.thoughts %}
+{% assign latest_clips = site.data.clips %}
+
+<h1 class="visually-hidden">{{ site.title }}</h1>
+
+<section class="home-section" aria-labelledby="recent-posts-heading">
+  <div class="section-head">
+    <h2 id="recent-posts-heading" class="section-title">最新文章</h2>
+    <a href="{{ '/archive/' | relative_url }}" class="section-more">全部归档 →</a>
+  </div>
+
+  <div class="post-list">
+    {% for post in site.posts %}
+    <article class="post-entry">
+      <h3 class="post-entry-title">
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </h3>
+      <div class="post-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        {% for cat in post.categories %}
+        <a class="meta-cat" href="{{ '/archive/' | relative_url }}?category={{ cat | url_encode }}">{{ cat }}</a>
+        {% endfor %}
+      </div>
+      <p class="post-entry-excerpt">
+        {% if post.summary %}
+          {{ post.summary }}
+        {% else %}
+          {{ post.excerpt | strip_html | normalize_whitespace | truncate: 150 }}
+        {% endif %}
+      </p>
+      <a class="post-entry-more" href="{{ post.url | relative_url }}">阅读全文 →</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="home-digest-grid">
+  <section class="home-section" aria-labelledby="recent-thoughts-heading">
+    <div class="section-head">
+      <h2 id="recent-thoughts-heading" class="section-title">近期思考</h2>
+      <a href="{{ '/thoughts/' | relative_url }}" class="section-more">更多 →</a>
+    </div>
+    <div class="compact-list">
+      {% for item in latest_thoughts limit:3 %}
+      <article class="compact-item">
+        <time class="compact-date" datetime="{{ item.date }}">{{ item.date }}</time>
+        <p class="compact-text">{{ item.content | markdownify | strip_html | normalize_whitespace | truncate: 88 }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="recent-clips-heading">
+    <div class="section-head">
+      <h2 id="recent-clips-heading" class="section-title">最近文摘</h2>
+      <a href="{{ '/clips/' | relative_url }}" class="section-more">更多 →</a>
+    </div>
+    <div class="compact-list">
+      {% for clip in latest_clips limit:4 %}
+      {% case clip.source %}
+        {% when "zhihu" %}{% assign c_label = "知乎" %}{% assign c_group = "zhihu" %}
+        {% when "xiaohongshu" %}{% assign c_label = "小红书" %}{% assign c_group = "xiaohongshu" %}
+        {% when "wechat" %}{% assign c_label = "公众号" %}{% assign c_group = "wechat" %}
+        {% when "wechat_screenshot" %}{% assign c_label = "微信截图" %}{% assign c_group = "wechat" %}
+        {% when "paper" %}{% assign c_label = "论文" %}{% assign c_group = "paper" %}
+        {% when "book" %}{% assign c_label = "书摘" %}{% assign c_group = "paper" %}
+        {% else %}{% assign c_label = "网页" %}{% assign c_group = "blog" %}
+      {% endcase %}
+      <article class="compact-item">
+        <div class="compact-clip-row">
+          <span class="source-tag source-{{ c_group }}">{{ c_label }}</span>
+          <a class="compact-clip-link" href="{{ '/clips/' | relative_url }}#clip-{{ forloop.index }}">{{ clip.title }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+</div>

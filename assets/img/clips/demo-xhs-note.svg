@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="小红书卡片笔记截图示例">
+  <rect width="720" height="420" rx="12" fill="#fcfaf7"/>
+  <rect x="1" y="1" width="718" height="418" rx="11" fill="none" stroke="#ebe5dc" stroke-width="2"/>
+  <rect x="36" y="32" width="84" height="28" rx="14" fill="#fdecec"/>
+  <text x="78" y="50" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="600" fill="#c93b42">小红书笔记</text>
+  <text x="134" y="51" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#888">示例图文卡片 · 可替换为真实截图</text>
+
+  <text x="36" y="106" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="700" fill="#232323">如何建立“低摩擦”的每日复盘系统？</text>
+  <line x1="36" y1="126" x2="684" y2="126" stroke="#ece6dd" stroke-width="1.5"/>
+
+  <text x="36" y="166" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#2b2b2b">1. 每天只定 1 件核心主线 + 3 件小事</text>
+  <text x="56" y="192" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#595959">清单太长容易焦虑和放弃，完成核心事就是及格。</text>
+
+  <text x="36" y="234" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#2b2b2b">2. 想法先记录，不必追求一次写成大文章</text>
+  <text x="56" y="260" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#595959">把碎片放进“思考流”，同一主题攒够 5 条自然会长成一篇长文。</text>
+
+  <text x="36" y="302" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="600" fill="#2b2b2b">3. 收藏不等于学会，批注才等于消化</text>
+  <text x="56" y="328" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" fill="#595959">转发或截图后补上“为什么收藏 + 准备怎么用”。</text>
+
+  <text x="36" y="384" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" fill="#9a8f82">#效率方法  #每日Todo  #知识管理  #个人博客</text>
+</svg>

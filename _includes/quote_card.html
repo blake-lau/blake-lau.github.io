@@ -1,0 +1,82 @@
+{% comment %}
+通用跨平台引用卡片组件（支持知乎 / 小红书 / 微信公众号 / 微信截图 / 博客 / 书籍论文）
+既用于 /clips/ 页面，也支持在任意 Markdown 博文中通过 include quote_card.html 调用。
+{% endcomment %}
+{% assign src = include.source | default: "web" %}
+{% case src %}
+  {% when "zhihu" %}{% assign src_label = "知乎" %}{% assign src_group = "zhihu" %}
+  {% when "xiaohongshu" %}{% assign src_label = "小红书" %}{% assign src_group = "xiaohongshu" %}
+  {% when "wechat" %}{% assign src_label = "公众号" %}{% assign src_group = "wechat" %}
+  {% when "wechat_screenshot" %}{% assign src_label = "微信截图" %}{% assign src_group = "wechat" %}
+  {% when "blog" %}{% assign src_label = "网页" %}{% assign src_group = "blog" %}
+  {% when "paper" %}{% assign src_label = "论文" %}{% assign src_group = "paper" %}
+  {% when "book" %}{% assign src_label = "书摘" %}{% assign src_group = "paper" %}
+  {% else %}{% assign src_label = include.source_label | default: "网页" %}{% assign src_group = "blog" %}
+{% endcase %}
+
+{% assign own = include.ownership | default: "other" %}
+
+<article
+  class="clip-item"
+  data-source="{{ src_group }}"
+  data-ownership="{{ own }}"
+  data-search="{{ include.title | escape }} {{ include.author | escape }} {{ include.excerpt | escape }} {{ include.comment | escape }} {{ include.tags | join: ' ' | escape }}"
+>
+  <header class="clip-header">
+    <div class="clip-meta">
+      <span class="source-tag source-{{ src_group }}">{{ src_label }}</span>
+      {% if own == "self" %}<span class="self-tag">本人</span>{% endif %}
+      {% if include.author %}<span class="clip-author">{{ include.author }}</span>{% endif %}
+      {% if include.date %}<time class="clip-date" datetime="{{ include.date }}">{{ include.date }}</time>{% endif %}
+    </div>
+    {% if include.url and include.url != "" %}
+    <a class="clip-origin-link" href="{{ include.url }}" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+    {% endif %}
+  </header>
+
+  {% if include.title %}
+  <h3 class="clip-title">
+    {% if include.url and include.url != "" %}
+      <a href="{{ include.url }}" target="_blank" rel="noopener noreferrer"><cite>{{ include.title }}</cite></a>
+    {% else %}
+      <cite>{{ include.title }}</cite>
+    {% endif %}
+  </h3>
+  {% endif %}
+
+  {% if include.excerpt and include.excerpt != "" %}
+  <blockquote class="clip-excerpt"{% if include.url and include.url != "" %} cite="{{ include.url }}"{% endif %}>
+    {{ include.excerpt | markdownify }}
+  </blockquote>
+  {% endif %}
+
+  {% if include.images and include.images.size > 0 %}
+  <div class="clip-gallery{% if include.images.size == 1 %} is-single{% endif %}">
+    {% for img in include.images %}
+    {% assign img_src = img.src | default: img %}
+    {% assign img_alt = img.alt | default: include.caption | default: include.title | default: "引用截图" %}
+    <figure class="clip-figure">
+      <button type="button" class="lightbox-trigger" data-lightbox-src="{{ img_src | relative_url }}" data-lightbox-caption="{{ img_alt | escape }}" aria-label="点击放大查看：{{ img_alt | escape }}">
+        <img src="{{ img_src | relative_url }}" alt="{{ img_alt | escape }}" loading="lazy">
+      </button>
+      {% if img.caption %}<figcaption>{{ img.caption }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+  {% elsif include.image and include.image != "" %}
+  {% assign single_alt = include.caption | default: include.title | default: "引用截图" %}
+  <figure class="clip-figure clip-figure-single">
+    <button type="button" class="lightbox-trigger" data-lightbox-src="{{ include.image | relative_url }}" data-lightbox-caption="{{ single_alt | escape }}" aria-label="点击放大查看：{{ single_alt | escape }}">
+      <img src="{{ include.image | relative_url }}" alt="{{ single_alt | escape }}" loading="lazy">
+    </button>
+    {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  {% if include.comment and include.comment != "" %}
+  <div class="clip-comment">
+    <span class="clip-comment-prefix">批注：</span>
+    <div class="clip-comment-body">{{ include.comment | markdownify }}</div>
+  </div>
+  {% endif %}
+</article>

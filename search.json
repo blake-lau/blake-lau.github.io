@@ -1,0 +1,58 @@
+---
+layout: null
+---
+[
+  {% assign has_item = false %}
+  {% for post in site.posts %}
+    {% if has_item %},{% endif %}
+    {% assign has_item = true %}
+    {% capture post_tax %}{{ post.categories | join: ' ' }} {{ post.tags | join: ' ' }}{% endcapture %}
+    {
+      "type": "文章",
+      "title": {{ post.title | jsonify }},
+      "url": {{ post.url | relative_url | jsonify }},
+      "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+      "tags": {{ post_tax | normalize_whitespace | jsonify }},
+      "snippet": {{ post.summary | default: post.excerpt | strip_html | normalize_whitespace | truncate: 120 | jsonify }}
+    }
+  {% endfor %}
+  {% for item in site.data.thoughts %}
+    {% if has_item %},{% endif %}
+    {% assign has_item = true %}
+    {% capture thought_tags %}{{ item.tags | join: ' ' }}{% endcapture %}
+    {
+      "type": "思考",
+      "title": {{ item.content | strip_html | normalize_whitespace | truncate: 36 | jsonify }},
+      "url": {{ '/thoughts/' | relative_url | append: '#thought-' | append: forloop.index | jsonify }},
+      "date": {{ item.date | jsonify }},
+      "tags": {{ thought_tags | normalize_whitespace | jsonify }},
+      "snippet": {{ item.content | strip_html | normalize_whitespace | truncate: 120 | jsonify }}
+    }
+  {% endfor %}
+  {% for clip in site.data.clips %}
+    {% if has_item %},{% endif %}
+    {% assign has_item = true %}
+    {% capture clip_tags %}{{ clip.source }} {{ clip.author }} {{ clip.tags | join: ' ' }}{% endcapture %}
+    {
+      "type": "文摘",
+      "title": {{ clip.title | default: clip.author | jsonify }},
+      "url": {{ '/clips/' | relative_url | append: '#clip-' | append: forloop.index | jsonify }},
+      "date": {{ clip.date | jsonify }},
+      "tags": {{ clip_tags | normalize_whitespace | jsonify }},
+      "snippet": {{ clip.comment | default: clip.excerpt | strip_html | normalize_whitespace | truncate: 120 | jsonify }}
+    }
+  {% endfor %}
+  {% for day in site.data.todos %}
+    {% if has_item %},{% endif %}
+    {% assign has_item = true %}
+    {% capture todo_texts %}{% for it in day.items %}{{ it.text }} {% endfor %}{% endcapture %}
+    {
+      "type": "Todo",
+      "title": {{ day.date | append: " · " | append: day.focus | jsonify }},
+      "url": {{ '/todo/' | relative_url | append: '#todo-' | append: day.date | jsonify }},
+      "date": {{ day.date | jsonify }},
+      "tags": "每日todo 计划",
+      "snippet": {{ todo_texts | normalize_whitespace | truncate: 120 | jsonify }}
+    }
+  {% endfor %}
+]

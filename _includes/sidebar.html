@@ -1,0 +1,86 @@
+{% assign latest_todo = site.data.todos | first %}
+
+<aside class="sidebar" aria-label="侧边栏">
+  <!-- 博主简介 -->
+  <section class="sidebar-section">
+    <div class="author-head">
+      <img src="{{ '/assets/img/avatar.svg' | relative_url }}" alt="{{ site.author.name }}" width="48" height="48" class="author-avatar">
+      <h2 class="author-name">{{ site.author.name }}</h2>
+    </div>
+    <p class="author-bio">{{ site.author.bio }}</p>
+    <div class="author-links">
+      {% if site.author.github %}
+      <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      {% endif %}
+      {% if site.author.zhihu and site.author.zhihu != "" %}
+      <a href="{{ site.author.zhihu }}" target="_blank" rel="noopener noreferrer">知乎</a>
+      {% endif %}
+      {% if site.author.xiaohongshu and site.author.xiaohongshu != "" %}
+      <a href="{{ site.author.xiaohongshu }}" target="_blank" rel="noopener noreferrer">小红书</a>
+      {% endif %}
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="{{ '/guide/' | relative_url }}">记录模板</a>
+    </div>
+  </section>
+
+  <!-- 站内检索 -->
+  <section class="sidebar-section">
+    <search>
+      <form id="site-search-form" class="search-form" role="search">
+        <label for="site-search-input" class="visually-hidden">站内搜索</label>
+        <input
+          type="search"
+          id="site-search-input"
+          class="search-input"
+          placeholder="搜索全站内容…"
+          autocomplete="off"
+          data-index-url="{{ '/search.json' | relative_url }}"
+        >
+      </form>
+      <div id="site-search-results" class="search-results" aria-live="polite" hidden></div>
+    </search>
+  </section>
+
+  <!-- 最近 Todo 速览 -->
+  {% if latest_todo %}
+  {% assign todo_total = latest_todo.items | size %}
+  {% assign todo_done = 0 %}
+  {% for item in latest_todo.items %}
+    {% if item.done %}{% assign todo_done = todo_done | plus: 1 %}{% endif %}
+  {% endfor %}
+  <section class="sidebar-section">
+    <div class="widget-head">
+      <h2 class="widget-title">今日 Todo</h2>
+      <a href="{{ '/todo/' | relative_url }}" class="widget-more">{{ todo_done }}/{{ todo_total }} →</a>
+    </div>
+    <progress class="sidebar-progress" value="{{ todo_done }}" max="{{ todo_total }}" aria-label="今日完成进度"></progress>
+    <ul class="sidebar-todo-list">
+      {% for item in latest_todo.items limit:4 %}
+      <li class="{% if item.done %}is-done{% endif %}">
+        <span class="todo-mark" aria-hidden="true">{% if item.done %}✓{% else %}○{% endif %}</span>
+        <span class="todo-label">{{ item.text }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <!-- 文章分类 -->
+  {% if site.categories.size > 0 %}
+  <section class="sidebar-section">
+    <h2 class="widget-title">分类</h2>
+    <ul class="category-list">
+      {% for category in site.categories %}
+      {% assign cat_name = category | first %}
+      {% assign cat_posts = category | last %}
+      <li>
+        <a href="{{ '/archive/' | relative_url }}?category={{ cat_name | url_encode }}">
+          <span>{{ cat_name }}</span>
+          <span class="count-num">{{ cat_posts.size }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</aside>

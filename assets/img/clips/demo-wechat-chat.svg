@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="微信聊天记录截图示例">
+  <rect width="720" height="420" rx="12" fill="#ededed"/>
+  <rect width="720" height="52" rx="12" fill="#e5e5e5"/>
+  <rect y="40" width="720" height="12" fill="#e5e5e5"/>
+  <line x1="0" y1="52" x2="720" y2="52" stroke="#d9d9d9" stroke-width="1"/>
+  <text x="360" y="33" text-anchor="middle" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="600" fill="#1f1f1f">技术与读书交流群（示例截图）</text>
+
+  <text x="360" y="80" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#8c8c8c">2026年12月6日 21:14</text>
+
+  <!-- Left message -->
+  <rect x="28" y="98" width="40" height="40" rx="6" fill="#4f6d8c"/>
+  <text x="48" y="124" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="15" font-weight="600" fill="#fff">林</text>
+  <text x="80" y="110" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#777">群友 · 林</text>
+  <rect x="80" y="118" width="490" height="86" rx="8" fill="#ffffff"/>
+  <text x="96" y="144" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#222">读论文和长技术博客时，最怕“看的时候觉得全懂，</text>
+  <text x="96" y="168" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#222">合上网页什么都没留下”。哪怕只花 5 分钟写三句话</text>
+  <text x="96" y="192" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#222">总结核心推导和自己的疑问，留存率会高很多。</text>
+
+  <!-- Right message (self) -->
+  <rect x="652" y="232" width="40" height="40" rx="6" fill="#205b98"/>
+  <text x="672" y="258" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="15" font-weight="600" fill="#fff">B</text>
+  <rect x="190" y="232" width="448" height="86" rx="8" fill="#95ec69"/>
+  <text x="208" y="258" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#182214">深有同感！我打算把知乎、小红书和群里看到的好</text>
+  <text x="208" y="282" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#182214">观点都集中归档到个人博客里，每条强制写一句</text>
+  <text x="208" y="306" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#182214">自己的批注，这样以后随时能检索回来。</text>
+
+  <rect x="160" y="352" width="400" height="36" rx="18" fill="#e2e2e2"/>
+  <text x="360" y="375" text-anchor="middle" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12.5" fill="#666">提示：将真实微信截图放入 assets/img/clips/ 即可替换</text>
+</svg>
